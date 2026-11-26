@@ -1,0 +1,6 @@
+﻿Nhóm Biển Số,Số Mẫu Test,Chính Xác Cả Biển (%),Chính Xác Từng Ký Tự (%),Tốc Độ Trung Bình (ms/biển)
+Ô tô 1 dòng (car_1_line),123,86.18,96.77,13.45
+Ô tô 2 dòng (car_2_line),62,91.94,97.72,13.45
+Xe máy 2 dòng 8 ký tự (bike_2_line_8c),75,94.67,99.35,13.45
+Xe máy 2 dòng 9 ký tự (bike_2_line_9c),137,93.43,99.11,13.45
+Tổng hợp toàn tập Test,397,91.18,98.21,13.45

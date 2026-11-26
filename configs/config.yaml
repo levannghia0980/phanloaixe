@@ -1,0 +1,21 @@
+pipeline:
+  device: cpu
+  imgsz: 640
+  conf_vehicle: 0.35
+  conf_plate: 0.28
+  iou_threshold: 0.45
+vehicle_classes:
+  cars:
+  - car
+  - truck
+  - bus
+  motorcycles:
+  - motorcycle
+models:
+  vehicle_detector: weights/vehicle_det.onnx
+  plate_detector: weights/plate_det.onnx
+  plate_ocr: weights/plate_ocr.onnx
+  anpr_config: weights/anpr_config.json
+  car_brand_classifier: weights/car_brand_fast.onnx
+  bike_brand_classifier: weights/bike_brand_fast.onnx
+  brand_calibration: weights/brand_calibration.json

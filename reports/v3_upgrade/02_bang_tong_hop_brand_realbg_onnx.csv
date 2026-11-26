@@ -1,0 +1,5 @@
+﻿Nhánh,Mô hình,File ONNX,Dung lượng (MB),CPU Latency (ms/xe),Test Top-1 Nền Thật (%),Test Top-3 (%),Test Macro-F1 (%),ECE sau hiệu chỉnh (%)
+Ô tô (15 hãng),ConvNeXt-Tiny INT8 (336px),car_brand_convnext_int8.onnx,32.89,481.66,88.66,94.82,88.73,2.45
+Ô tô (15 hãng),Fast EffNet-B0 Distilled (256px),car_brand_fast.onnx,17.86,52.07,85.89,93.12,86.02,3.13
+Xe máy (7 hãng),ConvNeXt-Tiny INT8 (336px),bike_brand_convnext_int8.onnx,32.85,507.36,74.1,91.81,74.17,4.24
+Xe máy (7 hãng),Fast EffNet-B0 Distilled (256px),bike_brand_fast.onnx,17.83,58.44,73.33,90.86,73.27,2.88

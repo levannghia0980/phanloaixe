@@ -1,0 +1,3 @@
+﻿Mô Hình,File ONNX,Dung Lượng (MB),Sai Số vs PyTorch,Độ Trễ CPU (ms)
+YOLOv8n Tìm Biển (640x640),plate_det.onnx,12.08,-,372.54
+CRNN-GRU Đọc Biển (48x192),plate_ocr.onnx,4.07,5.72e-06,11.41

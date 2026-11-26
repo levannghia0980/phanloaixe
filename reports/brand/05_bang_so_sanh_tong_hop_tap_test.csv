@@ -1,0 +1,7 @@
+﻿Nhánh,branch_key,Mã Mô Hình,Phương Pháp,Test Top-1 Acc (%),Test Top-3 Acc (%),Macro Precision (%),Macro Recall (%),Macro F1-Score (%),ECE (%)
+Ô tô (15 hãng),cars,M0_Baseline_MobileNetV3,MobileNetV3-Small + AvgPool + Softmax (Baseline),79.11,89.6,79.48,79.11,79.16,26.53
+Ô tô (15 hãng),cars,M1_ConvNeXt_SubArc,Mô hình 1: ConvNeXt-Tiny (MultiScale GeM) + Sub-center ArcFace (K=3),87.73,95.11,87.93,87.73,87.73,3.55
+Ô tô (15 hãng),cars,M2_DINOv2_SubArc,Mô hình 2: DINOv2-Small (GeM + LLRD) + Sub-center ArcFace (K=3),88.62,94.76,89.0,88.62,88.59,2.48
+Xe máy (7 hãng),motorcycles,M0_Baseline_MobileNetV3,MobileNetV3-Small + AvgPool + Softmax (Baseline),64.0,88.57,63.73,64.0,63.29,10.29
+Xe máy (7 hãng),motorcycles,M1_ConvNeXt_SubArc,Mô hình 1: ConvNeXt-Tiny (MultiScale GeM) + Sub-center ArcFace (K=4),78.67,92.19,79.04,78.67,78.76,5.09
+Xe máy (7 hãng),motorcycles,M2_DINOv2_SubArc,Mô hình 2: DINOv2-Small (GeM + LLRD) + Sub-center ArcFace (K=4),73.71,90.48,73.36,73.71,73.37,5.4

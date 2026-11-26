@@ -1,0 +1,5 @@
+﻿Nhánh,Mô Hình,File ONNX,Dung Lượng (MB),Sai Số ONNX vs PyTorch,Độ Trễ CPU (ms/xe),INT8 (MB),INT8 CPU (ms/xe),Test Top-1 Acc (%),Test Macro-F1 (%)
+Ô tô (15 hãng),ConvNeXt-Tiny,car_brand_convnext.onnx,108.54,1e-07,535.59,32.89,495.87,87.73,87.73
+Xe máy (7 hãng),ConvNeXt-Tiny,bike_brand_convnext.onnx,108.51,1e-07,415.38,32.85,436.73,78.67,78.76
+Ô tô (15 hãng),DINOv2-Small,car_brand_dinov2.onnx,85.44,1e-07,662.68,-,-,88.62,88.59
+Xe máy (7 hãng),DINOv2-Small,bike_brand_dinov2.onnx,85.41,1e-07,664.54,-,-,73.71,73.37

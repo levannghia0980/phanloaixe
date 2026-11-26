@@ -1,0 +1,7 @@
+train: images/train
+val: images/val
+test: images/test
+kpt_shape: [4, 3]
+names:
+  0: plate_1_line
+  1: plate_2_line

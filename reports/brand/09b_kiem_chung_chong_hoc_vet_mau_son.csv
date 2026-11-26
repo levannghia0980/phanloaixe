@@ -1,0 +1,5 @@
+﻿Nhánh,Mô Hình,Tỷ lệ giữ nguyên dự đoán khi Đảo màu sơn Hue+90° (%),Tỷ lệ giữ nguyên dự đoán trên Ảnh xám / Camera đêm (%)
+Ô tô (15 hãng),ConvNeXt-Tiny,96.67,93.0
+Ô tô (15 hãng),DINOv2-Small,95.67,95.33
+Xe máy (7 hãng),ConvNeXt-Tiny,88.33,89.0
+Xe máy (7 hãng),DINOv2-Small,91.67,88.33

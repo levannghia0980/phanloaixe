@@ -1,0 +1,5 @@
+﻿Nhánh,Mô Hình,ECE Trước (%),ECE Sau Hiệu Chỉnh (%),Scale Tối Ưu (1/T),Ngưỡng Hãng Lạ (tau_sim),Ngưỡng Góc Mù (tau_margin),Tỷ Lệ Chặn OOD Chéo (%)
+Ô tô,ConvNeXt-Tiny,8.17,2.85,10.73,0.5,0.271,92.2
+Ô tô,DINOv2-Small,7.86,2.99,12.66,0.436,0.143,91.6
+Xe máy,ConvNeXt-Tiny,13.34,4.07,7.81,0.455,0.152,15.0
+Xe máy,DINOv2-Small,17.47,4.15,8.66,0.47,0.079,42.4

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionTrack Pro — Giám sát Phương tiện &amp; Biển số Việt Nam</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR ĐIỀU HƯỚNG -->
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H3a1 1 0 0 1-1-1v-4l2.4-5.2A2 2 0 0 1 6.2 5.6h11.6a2 2 0 0 1 1.8 1.2L22 12v4a1 1 0 0 1-1 1h-2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <circle cx="17" cy="17" r="2"/>
+            <path d="M9 17h6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">VisionTrack Pro</div>
+          <div class="brand-desc">Nhận diện Xe &amp; Biển số</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Chức năng chính">
+        <button type="button" class="nav-item active" data-view="image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Phân tích Ảnh</span>
+        </button>
+        <button type="button" class="nav-item" data-view="video">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          <span>Phân tích Video</span>
+        </button>
+        <button type="button" class="nav-item" data-view="camera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Camera Trực tiếp</span>
+        </button>
+        <button type="button" class="nav-item" data-view="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span>Nhật ký &amp; Cảnh báo</span>
+          <span class="nav-badge" id="nav-history-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Thống kê Tổng quan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="setting-group">
+          <div class="setting-label">Mô hình phân loại hãng xe</div>
+          <div class="segmented-control" id="profile-switcher">
+            <button type="button" class="seg-btn active" data-profile="fast" title="EfficientNet-B0 chưng cất (~55 ms/xe)">EffNet-B0</button>
+            <button type="button" class="seg-btn" data-profile="accurate" title="ConvNeXt-Tiny INT8 (~490 ms/xe)">ConvNeXt</button>
+          </div>
+          <div class="setting-hint" id="profile-hint">EfficientNet-B0 (~55ms/xe · Nhanh)</div>
+        </div>
+
+        <button type="button" class="theme-btn" id="theme-toggle-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          <span id="theme-toggle-text">Chuyển Giao diện Tối</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="main-area">
+      <!-- Global Watchlist Alert Banner -->
+      <div id="global-alert-banner" class="alert-banner hidden" role="alert">
+        <div class="alert-banner-left">
+          <span class="alert-dot"></span>
+          <strong id="alert-banner-title">CẢNH BÁO BIỂN SỐ THEO DÕI:</strong>
+          <span id="alert-banner-msg">—</span>
+        </div>
+        <div class="alert-banner-actions">
+          <button type="button" class="btn btn-sm btn-light" id="alert-goto-history">Xem Nhật ký</button>
+          <button type="button" class="btn-icon" id="alert-close-btn" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 1: PHÂN TÍCH ẢNH ĐƠN & HÀNG LOẠT -->
+      <!-- =============================================================== -->
+      <section id="view-image" class="view-section active">
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">Phân tích Ảnh &amp; Quét Hàng loạt</h1>
+            <p class="view-subtitle">Nhận diện Ô tô / Xe máy, phân loại 22 hãng xe và đọc biển số tự động — lưu kết quả trực tiếp vào Nhật ký.</p>
+          </div>
+          <div class="header-actions">
+            <label class="btn btn-primary" for="single-image-input">Chọn 1 ảnh</label>
+            <input id="single-image-input" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp,image/*" hidden />
+            <label class="btn btn-outline" for="batch-image-input">Quét nhiều ảnh (tối đa 30)</label>
+            <input id="batch-image-input" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp,image/*" multiple hidden />
+            <button type="button" class="btn btn-outline" id="compare-models-btn" title="Chạy đồng thời EfficientNet-B0 và ConvNeXt-Tiny INT8 để đối chiếu trực tiếp">So sánh 2 mô hình</button>
+          </div>
+        </header>
+
+        <!-- Dải phim thu nhỏ khi quét Batch nhiều ảnh -->
+        <div id="batch-strip" class="batch-strip hidden"></div>
+
+        <div class="split-workspace">
+          <!-- Khung hiển thị ảnh chính -->
+          <div class="card stage-card">
+            <div class="card-toolbar">
+              <div class="meta-line" id="img-stage-meta">Kéo thả ảnh hoặc chọn ảnh mẫu bên dưới để bắt đầu</div>
+              <div class="toolbar-right">
+                <label class="switch-label">
+                  <input type="checkbox" id="img-overlay-toggle" checked />
+                  <span>Hiện khung</span>
+                </label>
+                <button type="button" class="btn btn-sm btn-ghost hidden" id="img-zoom-btn">Phóng to</button>
+              </div>
+            </div>
+
+            <div class="viewport-box" id="img-dropzone">
+              <div id="img-empty-state" class="empty-zone">
+                <div class="empty-hero">
+                  <div class="empty-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <h3>Kéo thả 1 hoặc nhiều ảnh phương tiện vào đây</h3>
+                  <p>Hỗ trợ JPG, PNG, WebP. Kết quả sẽ tự động lưu lại để tra cứu và xuất Excel.</p>
+                  <div class="empty-btn-row">
+                    <button type="button" class="btn btn-primary" id="empty-single-btn">Chọn ảnh từ máy</button>
+                    <button type="button" class="btn btn-outline" id="empty-batch-btn">Chọn nhiều ảnh</button>
+                  </div>
+                </div>
+                <div id="img-sample-section" class="sample-gallery-wrap hidden">
+                  <div class="sample-gallery-title">Hoặc bấm chọn nhanh ảnh mẫu để thử ngay:</div>
+                  <div id="img-sample-gallery" class="sample-gallery"></div>
+                </div>
+              </div>
+
+              <div id="img-media-wrap" class="media-wrap hidden">
+                <img id="img-preview" alt="Ảnh đầu vào" />
+                <canvas id="img-overlay" class="overlay-canvas clickable-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Chi tiết + Danh sách -->
+          <div class="card side-card">
+            <div class="card-toolbar">
+              <span class="card-title">Phương tiện trong ảnh</span>
+              <span class="pill-count" id="img-veh-count">0 xe</span>
+            </div>
+
+            <div id="img-inspector-box" class="inspector-box hidden"></div>
+
+            <div class="filter-mini">
+              <button type="button" class="chip active" data-img-filter="all">Tất cả</button>
+              <button type="button" class="chip" data-img-filter="car">Ô tô</button>
+              <button type="button" class="chip" data-img-filter="motorcycle">Xe máy</button>
+              <button type="button" class="chip" data-img-filter="plate">Có biển</button>
+            </div>
+
+            <div id="img-veh-list" class="veh-list">
+              <div class="list-empty">Chưa có phương tiện nào được phân tích.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 2: PHÂN TÍCH VIDEO -->
+      <!-- =============================================================== -->
+      <section id="view-video" class="view-section">
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">Phân tích Video Giao thông</h1>
+            <p class="view-subtitle">Theo dõi từng xe theo thời gian thực khi quét, tua tới khoảnh khắc rõ nhất và xuất video đã gắn nhãn.</p>
+          </div>
+          <div class="header-actions">
+            <select id="video-mode-select" class="select-ctrl" title="Chọn tốc độ lấy mẫu khung hình">
+              <option value="eco">Quét nhanh (Nhẹ CPU)</option>
+              <option value="balanced" selected>Cân bằng (Khuyên dùng)</option>
+              <option value="accurate">Chi tiết từng khung</option>
+            </select>
+            <label class="btn btn-primary" for="video-upload-input">Chọn file Video</label>
+            <input id="video-upload-input" type="file" accept=".mp4,.avi,.mov,.mkv,.webm,.m4v,video/*" hidden />
+            <a id="video-export-mp4-btn" class="btn btn-success hidden" download>Tải Video gắn nhãn (.MP4)</a>
+          </div>
+        </header>
+
+        <div class="split-workspace">
+          <div class="card stage-card">
+            <div class="card-toolbar">
+              <div class="meta-line" id="vid-stage-meta">Chọn hoặc kéo thả video giao thông (MP4, AVI, MOV...)</div>
+              <div class="toolbar-right">
+                <label class="switch-label">
+                  <input type="checkbox" id="vid-overlay-toggle" checked />
+                  <span>Hiện khung</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="viewport-box" id="vid-dropzone">
+              <!-- Empty -->
+              <div id="vid-empty-state" class="empty-zone">
+                <div class="empty-hero">
+                  <div class="empty-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+                  </div>
+                  <h3>Kéo thả hoặc chọn Video để phân tích</h3>
+                  <p>Hệ thống tự theo dõi từng xe (ByteTrack), lọc trùng, bỏ phiếu hãng xe và đọc biển số chính xác.</p>
+                  <div class="empty-btn-row">
+                    <button type="button" class="btn btn-primary" id="vid-empty-pick-btn">Chọn Video từ máy</button>
+                  </div>
+                </div>
+                <div id="vid-sample-section" class="sample-gallery-wrap hidden">
+                  <div class="sample-gallery-title">Video mẫu có sẵn:</div>
+                  <div id="vid-sample-list" class="sample-video-pills"></div>
+                </div>
+              </div>
+
+              <!-- Live Preview khi đang xử lý -->
+              <div id="vid-processing-state" class="processing-zone hidden">
+                <div class="live-preview-wrap">
+                  <img id="vid-live-preview-img" alt="Đang quét khung hình..." class="hidden" />
+                  <div id="vid-preview-wait" class="preview-wait">Đang khởi tạo bộ quét AI...</div>
+                  <div class="live-badge">ĐANG QUÉT TRỰC TIẾP</div>
+                </div>
+                <div class="progress-panel">
+                  <div class="progress-row">
+                    <span id="vid-prog-label">Đang tải video...</span>
+                    <strong id="vid-prog-pct">0%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="vid-prog-fill" class="progress-fill"></div>
+                  </div>
+                  <div class="progress-actions">
+                    <span class="muted-sm" id="vid-prog-detail">Đã phát hiện: 0 xe</span>
+                    <button type="button" class="btn btn-sm btn-danger" id="vid-cancel-btn">Hủy quét</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Player khi hoàn tất -->
+              <div id="vid-player-wrap" class="media-wrap hidden">
+                <video id="vid-player" controls preload="metadata" playsinline></video>
+                <canvas id="vid-overlay" class="overlay-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Marker bar gọn gàng -->
+            <div id="vid-marker-bar" class="marker-bar hidden">
+              <div class="marker-head">
+                <span class="muted-sm">Mốc xuất hiện phương tiện (bấm chấm màu để nhảy nhanh):</span>
+                <span class="mono-clock" id="vid-clock">00:00.00 / 00:00.00</span>
+              </div>
+              <div class="marker-track" id="vid-marker-track">
+                <div class="marker-playhead" id="vid-playhead"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danh sách xe trong video -->
+          <div class="card side-card">
+            <div class="card-toolbar">
+              <span class="card-title">Danh sách xe ghi nhận</span>
+              <span class="pill-count" id="vid-veh-count">0 xe</span>
+            </div>
+
+            <div id="vid-inspector-box" class="inspector-box hidden"></div>
+
+            <div class="filter-mini">
+              <input type="text" id="vid-search" class="input-sm" placeholder="Tìm biển số, hãng..." />
+              <div class="chip-row">
+                <button type="button" class="chip active" data-vid-filter="all">Tất cả</button>
+                <button type="button" class="chip" data-vid-filter="car">Ô tô</button>
+                <button type="button" class="chip" data-vid-filter="motorcycle">Xe máy</button>
+                <button type="button" class="chip" data-vid-filter="plate">Có biển</button>
+              </div>
+            </div>
+
+            <div id="vid-veh-list" class="veh-list">
+              <div class="list-empty">Chưa có dữ liệu video.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 3: CAMERA TRỰC TIẾP -->
+      <!-- =============================================================== -->
+      <section id="view-camera" class="view-section">
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">Giám sát Camera Trực tiếp</h1>
+            <p class="view-subtitle">Sử dụng Webcam thật hoặc giả lập luồng Camera từ file Video — tự động ghi nhận biển số mới vào Nhật ký.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="cam-start-webcam-btn">Bật Webcam</button>
+            <label class="btn btn-outline" for="cam-sim-video-input">Giả lập từ Video MP4</label>
+            <input id="cam-sim-video-input" type="file" accept=".mp4,.avi,.mov,.mkv,.webm,video/*" hidden />
+            <button type="button" class="btn btn-danger hidden" id="cam-stop-btn">Dừng Camera</button>
+          </div>
+        </header>
+
+        <div class="split-workspace">
+          <div class="card stage-card">
+            <div class="card-toolbar">
+              <div class="meta-line" id="cam-stage-meta">Chưa kết nối nguồn Camera</div>
+              <div class="toolbar-right">
+                <label class="switch-label">
+                  <input type="checkbox" id="cam-autosave-toggle" checked />
+                  <span>Tự lưu khi thấy biển hợp lệ</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="viewport-box">
+              <div id="cam-empty-state" class="empty-zone">
+                <div class="empty-hero">
+                  <div class="empty-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                  </div>
+                  <h3>Bắt đầu Giám sát Thời gian thực</h3>
+                  <p>Bạn có thể bật Webcam máy tính hoặc nạp một đoạn video đường phố chạy lặp lại như luồng Camera cổng bãi xe.</p>
+                  <div class="empty-btn-row">
+                    <button type="button" class="btn btn-primary" id="cam-empty-webcam-btn">Dùng Webcam máy tính</button>
+                    <button type="button" class="btn btn-outline" id="cam-empty-sim-btn">Chạy giả lập từ Video</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="cam-media-wrap" class="media-wrap hidden">
+                <video id="cam-video" autoplay muted playsinline></video>
+                <canvas id="cam-overlay" class="overlay-canvas"></canvas>
+                <canvas id="cam-capture-buf" class="hidden"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card side-card">
+            <div class="card-toolbar">
+              <span class="card-title">Lượt xe vừa ghi nhận</span>
+              <span class="pill-count" id="cam-log-count">0 lượt</span>
+            </div>
+            <div id="cam-feed-list" class="veh-list">
+              <div class="list-empty">Khi Camera chạy, các xe phát hiện được sẽ hiện liên tục tại đây.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 4: NHẬT KÝ LỊCH SỬ & DANH SÁCH CẢNH BÁO -->
+      <!-- =============================================================== -->
+      <section id="view-history" class="view-section">
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">Nhật ký Xe Qua Trạm &amp; Cảnh báo Biển số</h1>
+            <p class="view-subtitle">Dữ liệu lưu bền vững trong SQLite cục bộ. Hỗ trợ tra cứu tức thì, chỉnh sửa tay và xuất file Excel CSV.</p>
+          </div>
+          <div class="header-actions">
+            <div class="subtabs">
+              <button type="button" class="subtab-btn active" data-subtab="records">Nhật ký phương tiện</button>
+              <button type="button" class="subtab-btn" data-subtab="watchlist">Danh sách Cảnh báo (Watchlist)</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Subtab A: Nhật ký phương tiện -->
+        <div id="subtab-records" class="subtab-pane active">
+          <div class="card toolbar-card">
+            <div class="history-filters">
+              <input type="text" id="hist-search" class="input-ctrl" placeholder="Tìm theo biển số (VD: 29A1), hãng xe, tỉnh thành..." />
+              <select id="hist-type" class="select-ctrl">
+                <option value="all">Mọi loại xe</option>
+                <option value="car">Ô tô</option>
+                <option value="motorcycle">Xe máy</option>
+              </select>
+              <select id="hist-color" class="select-ctrl">
+                <option value="all">Mọi màu biển</option>
+                <option value="Trắng">Biển Trắng</option>
+                <option value="Vàng">Biển Vàng</option>
+                <option value="Xanh">Biển Xanh</option>
+                <option value="Đỏ">Biển Đỏ</option>
+              </select>
+              <select id="hist-source" class="select-ctrl">
+                <option value="all">Mọi nguồn</option>
+                <option value="image">Ảnh đơn</option>
+                <option value="batch">Hàng loạt</option>
+                <option value="video">Video</option>
+                <option value="camera">Camera</option>
+              </select>
+              <label class="switch-label">
+                <input type="checkbox" id="hist-wl-only" />
+                <span>Chỉ xe cảnh báo</span>
+              </label>
+            </div>
+            <div class="history-actions">
+              <button type="button" class="btn btn-primary" id="hist-export-btn">Xuất Excel (.CSV)</button>
+              <button type="button" class="btn btn-outline" id="hist-refresh-btn">Làm mới</button>
+              <button type="button" class="btn btn-danger-outline" id="hist-clear-btn">Xóa tất cả</button>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ảnh xe</th>
+                    <th>Biển số</th>
+                    <th>Loại &amp; Hãng xe</th>
+                    <th>Tỉnh thành / Màu</th>
+                    <th>Nguồn &amp; Thời gian</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="hist-table-body">
+                  <tr><td colspan="7" class="table-empty">Đang tải dữ liệu...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab B: Danh sách cảnh báo Watchlist -->
+        <div id="subtab-watchlist" class="subtab-pane">
+          <div class="watchlist-grid">
+            <div class="card form-card">
+              <div class="card-toolbar"><span class="card-title">Thêm biển số cần theo dõi / cảnh báo</span></div>
+              <form id="wl-form" class="wl-form">
+                <div class="form-field">
+                  <label for="wl-plate-input">Biển số xe *</label>
+                  <input type="text" id="wl-plate-input" class="input-ctrl" placeholder="VD: 29-A1 353.21 hoặc 51M59287" required />
+                </div>
+                <div class="form-field">
+                  <label for="wl-label-input">Nhãn hiển thị *</label>
+                  <input type="text" id="wl-label-input" class="input-ctrl" placeholder="VD: Xe cảnh báo / Xe nội bộ / Khách VIP" required />
+                </div>
+                <div class="form-field">
+                  <label for="wl-severity-select">Mức độ cảnh báo</label>
+                  <select id="wl-severity-select" class="select-ctrl">
+                    <option value="alert">Cảnh báo đỏ (Chú ý cao)</option>
+                    <option value="vip">Ưu tiên vàng (VIP / Nội bộ)</option>
+                    <option value="info">Ghi chú xanh (Thông tin)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="wl-note-input">Ghi chú thêm</label>
+                  <input type="text" id="wl-note-input" class="input-ctrl" placeholder="Lý do theo dõi..." />
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Thêm vào Danh sách Theo dõi</button>
+              </form>
+            </div>
+
+            <div class="card table-card">
+              <div class="card-toolbar">
+                <span class="card-title">Biển số đang theo dõi</span>
+                <span class="pill-count" id="wl-count">0 biển</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Biển số</th>
+                      <th>Nhãn</th>
+                      <th>Mức độ</th>
+                      <th>Ghi chú</th>
+                      <th class="text-right">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wl-table-body">
+                    <tr><td colspan="5" class="table-empty">Chưa có biển số nào trong danh sách theo dõi.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 5: THỐNG KÊ TỔNG QUAN -->
+      <!-- =============================================================== -->
+      <section id="view-dashboard" class="view-section">
+        <header class="view-header">
+          <div>
+            <h1 class="view-title">Thống kê Lưu lượng Tổng quan</h1>
+            <p class="view-subtitle">Tổng hợp tự động từ toàn bộ các lượt quét Ảnh, Video và Camera đã lưu trên hệ thống.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-outline" id="dash-refresh-btn">Cập nhật số liệu</button>
+          </div>
+        </header>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Tổng phương tiện đã quét</div>
+            <div class="kpi-val" id="kpi-total">0</div>
+            <div class="kpi-sub" id="kpi-split">0 Ô tô · 0 Xe máy</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Tỷ lệ đọc được biển số</div>
+            <div class="kpi-val" id="kpi-plate-rate">0%</div>
+            <div class="kpi-sub" id="kpi-plate-cnt">0 biển hợp lệ</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Cảnh báo Watchlist trúng</div>
+            <div class="kpi-val text-danger" id="kpi-wl-hits">0</div>
+            <div class="kpi-sub" id="kpi-wl-rules">Đang theo dõi 0 biển</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Hãng xe phổ biến nhất</div>
+            <div class="kpi-val" id="kpi-top-brand">—</div>
+            <div class="kpi-sub" id="kpi-top-brand-cnt">Chưa có dữ liệu</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card-toolbar"><span class="card-title">Top hãng xe xuất hiện</span></div>
+            <div id="chart-brands" class="bar-chart-box"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-toolbar"><span class="card-title">Thống kê tỉnh thành &amp; màu biển</span></div>
+            <div id="chart-provinces" class="bar-chart-box"></div>
+            <div id="chart-colors" class="color-pills-row"></div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-toolbar"><span class="card-title">6 phương tiện ghi nhận gần nhất</span></div>
+          <div id="dash-recent-grid" class="recent-grid"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL CHỈNH SỬA KẾT QUẢ / CHI TIẾT -->
+  <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="edit-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="edit-modal-title">Chi tiết &amp; Sửa thông tin xe</h3>
+        <button type="button" class="btn-icon" id="edit-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-crops">
+          <div class="modal-crop-box">
+            <div class="crop-cap">Ảnh xe</div>
+            <img id="edit-veh-img" alt="Ảnh xe" />
+          </div>
+          <div class="modal-crop-box">
+            <div class="crop-cap">Ảnh biển số</div>
+            <img id="edit-plate-img" alt="Ảnh biển số" class="hidden" />
+            <span id="edit-no-plate" class="muted-sm">Không có vùng biển</span>
+          </div>
+        </div>
+        <form id="edit-record-form" class="wl-form">
+          <input type="hidden" id="edit-record-id" />
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="edit-type">Loại xe</label>
+              <select id="edit-type" class="select-ctrl">
+                <option value="car">Ô tô</option>
+                <option value="motorcycle">Xe máy</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="edit-brand">Hãng xe</label>
+              <input type="text" id="edit-brand" class="input-ctrl" placeholder="VD: Honda, Toyota..." />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="edit-plate">Biển số</label>
+              <input type="text" id="edit-plate" class="input-ctrl" placeholder="VD: 29-A1 353.21" />
+            </div>
+            <div class="form-field">
+              <label for="edit-color">Màu biển</label>
+              <select id="edit-color" class="select-ctrl">
+                <option value="Trắng">Trắng</option>
+                <option value="Vàng">Vàng</option>
+                <option value="Xanh">Xanh</option>
+                <option value="Đỏ">Đỏ</option>
+                <option value="Chưa rõ">Chưa rõ</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="edit-province">Tỉnh thành</label>
+            <input type="text" id="edit-province" class="input-ctrl" placeholder="VD: Hà Nội" />
+          </div>
+          <div class="form-field">
+            <label for="edit-note">Ghi chú</label>
+            <input type="text" id="edit-note" class="input-ctrl" placeholder="Ghi chú thêm..." />
+          </div>
+          <div class="modal-footer-btns">
+            <button type="button" class="btn btn-outline" id="edit-add-wl-btn">+ Đưa vào Cảnh báo</button>
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PHÓNG TO ẢNH -->
+  <div id="zoom-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="zoom-modal-backdrop"></div>
+    <div class="zoom-dialog">
+      <button type="button" class="zoom-close" id="zoom-modal-close">✕</button>
+      <img id="zoom-modal-img" alt="Xem phóng to" />
+    </div>
+  </div>
+
+  <!-- MODAL SO SÁNH 2 MÔ HÌNH A/B -->
+  <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="compare-modal-backdrop"></div>
+    <div class="modal-dialog modal-wide">
+      <div class="modal-head">
+        <h3>Đối sánh trực tiếp 2 Mô hình: EfficientNet-B0 vs ConvNeXt-Tiny INT8</h3>
+        <button type="button" class="btn-icon" id="compare-modal-close">✕</button>
+      </div>
+      <div class="modal-body-pad" id="compare-modal-body">
+        <div class="list-empty">Đang chạy đồng thời 2 mô hình trên CPU...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

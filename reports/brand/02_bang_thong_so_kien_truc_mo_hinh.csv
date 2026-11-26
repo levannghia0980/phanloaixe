@@ -1,0 +1,4 @@
+﻿Mã Kiến Trúc,Trường Phái Mô Hình,Checkpoint Pretrained,Nguồn Tiền Huấn Luyện,Kích Thước Ảnh,DropPath,Số Tham Số (Triệu)
+mobilenetv3_small,Lightweight CNN (Baseline),mobilenetv3_small_100.lamb_in1k,ImageNet-1K,336x336,0.05,1.84
+convnext_tiny,Modern Pure CNN (Mô hình 1 - MultiScale GeM),convnext_tiny.fb_in22k_ft_in1k,ImageNet-22K -> 1K,336x336,0.15,28.43
+dinov2_small,Self-Supervised ViT (Mô hình 2 - LLRD),vit_small_patch14_dinov2.lvd142m,LVD-142M (Self-Supervised),336x336,0.12,22.37

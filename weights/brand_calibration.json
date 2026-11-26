@@ -1,0 +1,86 @@
+{
+  "img_size": 336,
+  "imagenet_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "recommended_deployment_arch": "efficientnet_b0_realbg_distilled",
+  "tta_zoom_frac": 0.8,
+  "tta_full_weight": 0.6,
+  "models": {
+    "cars": {
+      "class_names": [
+        "Toyota",
+        "Hyundai",
+        "Kia",
+        "VinFast",
+        "Mazda",
+        "Ford",
+        "Honda",
+        "Mitsubishi",
+        "Suzuki",
+        "Mercedes-Benz",
+        "BMW",
+        "Isuzu",
+        "Peugeot",
+        "Chevrolet",
+        "Lexus"
+      ],
+      "convnext_onnx": "car_brand_convnext.onnx",
+      "convnext_int8_onnx": "car_brand_convnext_int8.onnx",
+      "convnext_calibration": {
+        "logit_scale": 11.5295,
+        "temperature_equiv": 0.08673,
+        "tau_sim": 0.4433,
+        "tau_margin": 0.0845,
+        "ece_before": 7.45,
+        "ece_after": 2.45
+      },
+      "fast_onnx": "car_brand_fast.onnx",
+      "fast_calibration": {
+        "img_size": 256,
+        "logit_scale": 11.3149,
+        "ece_before": 9.77,
+        "ece_after": 3.13,
+        "tau_sim": 0.3892,
+        "tau_margin": 0.0732
+      }
+    },
+    "motorcycles": {
+      "class_names": [
+        "Honda",
+        "Yamaha",
+        "Suzuki",
+        "SYM",
+        "Piaggio",
+        "VinFast",
+        "Kymco"
+      ],
+      "convnext_onnx": "bike_brand_convnext.onnx",
+      "convnext_int8_onnx": "bike_brand_convnext_int8.onnx",
+      "convnext_calibration": {
+        "logit_scale": 7.5788,
+        "temperature_equiv": 0.13195,
+        "tau_sim": 0.5073,
+        "tau_margin": 0.0656,
+        "ece_before": 18.63,
+        "ece_after": 4.24
+      },
+      "fast_onnx": "bike_brand_fast.onnx",
+      "fast_calibration": {
+        "img_size": 256,
+        "logit_scale": 8.6071,
+        "ece_before": 16.52,
+        "ece_after": 2.88,
+        "tau_sim": 0.4134,
+        "tau_margin": 0.0519
+      }
+    }
+  }
+}

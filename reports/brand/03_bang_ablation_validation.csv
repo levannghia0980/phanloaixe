@@ -1,0 +1,7 @@
+﻿Nhánh,branch_key,Mã Kịch Bản,Mô Tả Phương Pháp,Best Ep,Train Acc (%),Val Top-1 (%),Overfit Gap (%),Val Top-3 (%),Val Macro-F1 (%),Δ Macro-F1 (%)
+Xe máy (7 hãng),motorcycles,M0_Baseline_MobileNetV3,MobileNetV3-Small + AvgPool + Softmax (Baseline),10/10,83.39,66.67,16.72,91.24,66.04,0.0
+Xe máy (7 hãng),motorcycles,M1_ConvNeXt_SubArc,Mô hình 1: ConvNeXt-Tiny (MultiScale GeM) + Sub-center ArcFace,16/16,91.59,83.62,7.97,93.71,83.62,17.58
+Xe máy (7 hãng),motorcycles,M2_DINOv2_SubArc,Mô hình 2: DINOv2-Small (GeM + LLRD) + Sub-center ArcFace,15/15,66.94,77.52,-10.58,92.0,77.21,11.17
+Ô tô (15 hãng),cars,M0_Baseline_MobileNetV3,MobileNetV3-Small + AvgPool + Softmax (Baseline),10/10,86.46,78.22,8.24,90.04,78.25,0.0
+Ô tô (15 hãng),cars,M1_ConvNeXt_SubArc,Mô hình 1: ConvNeXt-Tiny (MultiScale GeM) + Sub-center ArcFace,12/12,90.8,88.71,2.09,95.2,88.75,10.5
+Ô tô (15 hãng),cars,M2_DINOv2_SubArc,Mô hình 2: DINOv2-Small (GeM + LLRD) + Sub-center ArcFace,13/13,74.76,88.8,-14.04,94.93,88.8,10.55

@@ -1,0 +1,5 @@
+﻿Nhánh,Mô Hình,Single-View Top-1 (%),2-View Zoom Fusion Top-1 (%),Tăng Trưởng TTA (%),2-View Top-3 (%),2-View Macro-F1 (%)
+Ô tô (15 hãng),ConvNeXt-Tiny,87.73,88.36,0.62,94.93,88.33
+Ô tô (15 hãng),DINOv2-Small,88.62,88.89,0.27,94.84,88.87
+Xe máy (7 hãng),ConvNeXt-Tiny,78.67,79.24,0.57,92.38,79.33
+Xe máy (7 hãng),DINOv2-Small,73.71,73.71,0.0,91.43,73.23
