@@ -138,15 +138,15 @@ btl_tgmt/
 │   ├── brand_split_metadata.csv
 │   ├── plate_labels.csv
 │   └── plate_data.yaml
-├── .gitignore           # Bỏ qua dataset ảnh thô (~700 MB), .venv, __pycache__, outputs, app_storage
+├── .gitignore           # Bỏ qua 3 bộ ảnh train gốc (~1.5 GB), .venv, __pycache__, outputs, app_storage
 ├── requirements.txt
 └── run.py               # Điểm khởi chạy chính (Web UI + CLI + Preflight Check)
 ```
 
 ### Lưu ý khi dùng Git cùng nhóm
 
-- Toàn bộ trọng số trong `weights/` đều dưới `33 MB` nên đẩy thẳng lên GitHub bình thường (tổng dung lượng repo khoảng **183 MB**).
-- Hai thư mục ảnh huấn luyện gốc (`data/dl_splits/`, `data/plate_dataset_clean/` ~700 MB) và dữ liệu sinh ra lúc chạy test (`outputs/`, `data/app_storage/`) đã được đưa vào `.gitignore` để giữ repo nhẹ và không xung đột DB giữa các thành viên.
+- Toàn bộ trọng số trong `weights/` đều dưới `33 MB` nên đẩy thẳng lên GitHub bình thường (tổng dung lượng repo khoảng **185 MB**).
+- Ba thư mục ảnh huấn luyện gốc (`data/dl_splits/`, `data/plate_dataset_clean/`, `data/v3_raw640_realbg/` ~1.5 GB) và dữ liệu sinh ra lúc chạy test (`outputs/`, `data/app_storage/`) đã được đưa vào `.gitignore` để giữ repo nhẹ và không xung đột DB giữa các thành viên.
 - Nếu cần bộ ảnh gốc để viết chương Data trong báo cáo hoặc chạy lại Colab, chia sẻ riêng qua Google Drive.
 
 **Lệnh đẩy lần đầu lên GitHub (trưởng nhóm):**

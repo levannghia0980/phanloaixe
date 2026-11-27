@@ -31,4 +31,5 @@ outputs/
 temp_uploads/
 data/dl_splits/
 data/plate_dataset_clean/
+data/v3_raw640_realbg/
 data/app_storage/
