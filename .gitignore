@@ -29,7 +29,7 @@ checkpoints/
 checkpoints_v2/
 outputs/
 temp_uploads/
-data/01_hang_xe_roi_336/
-data/02_bien_so_anpr/
-data/03_duong_pho_goc_640/
+data/brand_roi_336/
+data/plate_anpr/
+data/street_raw_640/
 data/app_storage/
