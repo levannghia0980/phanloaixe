@@ -134,7 +134,10 @@ btl_tgmt/
 ├── notebooks/           # 3 file Colab đã chạy hoàn chỉnh kèm đầy đủ log & biểu đồ
 ├── reports/             # 40 file bảng số liệu .CSV và biểu đồ 300 DPI phục vụ viết báo cáo
 ├── data/
-│   ├── samples/         # 13 ảnh & video mẫu test nhanh sau khi clone
+│   ├── 01_hang_xe_roi_336/    # Data 1: 11.000 ảnh 22 hãng xe cắt ROI 336×336 (ignored trên Git)
+│   ├── 02_bien_so_anpr/       # Data 2: 4.798 ảnh YOLO biển 4 góc + 2.849 ảnh OCR (ignored trên Git)
+│   ├── 03_duong_pho_goc_640/  # Data 3: 11.000 ảnh đường phố gốc ~640px nền thật (ignored trên Git)
+│   ├── samples/               # 13 ảnh & video mẫu test nhanh sau khi clone
 │   ├── brand_split_metadata.csv
 │   ├── plate_labels.csv
 │   └── plate_data.yaml
@@ -146,7 +149,7 @@ btl_tgmt/
 ### Lưu ý khi dùng Git cùng nhóm
 
 - Toàn bộ trọng số trong `weights/` đều dưới `33 MB` nên đẩy thẳng lên GitHub bình thường (tổng dung lượng repo khoảng **185 MB**).
-- Ba thư mục ảnh huấn luyện gốc (`data/dl_splits/`, `data/plate_dataset_clean/`, `data/v3_raw640_realbg/` ~1.5 GB) và dữ liệu sinh ra lúc chạy test (`outputs/`, `data/app_storage/`) đã được đưa vào `.gitignore` để giữ repo nhẹ và không xung đột DB giữa các thành viên.
+- Ba thư mục ảnh huấn luyện gốc (`data/01_hang_xe_roi_336/`, `data/02_bien_so_anpr/`, `data/03_duong_pho_goc_640/` ~1.5 GB) và dữ liệu sinh ra lúc chạy test (`outputs/`, `data/app_storage/`) đã được đưa vào `.gitignore` để giữ repo nhẹ và không xung đột DB giữa các thành viên.
 - Nếu cần bộ ảnh gốc để viết chương Data trong báo cáo hoặc chạy lại Colab, chia sẻ riêng qua Google Drive.
 
 **Lệnh đẩy lần đầu lên GitHub (trưởng nhóm):**
